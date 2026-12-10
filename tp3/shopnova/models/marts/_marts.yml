@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Table de faits des commandes ShopNova. Grain : une ligne par commande (order_id)."
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande."
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: "Clé étrangère vers dim_customers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: status
+        description: "Statut de la commande (PAID, SHIPPED, CANCELLED)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['PAID', 'SHIPPED', 'CANCELLED']
+      - name: amount
+        description: "Montant TTC de la commande."
+        data_tests:
+          - not_null:
+              config: { severity: warn }
+
+  - name: dim_customers
+    description: "Dimension client. Grain : une ligne par client (customer_id)."
+    config:
+      contract: { enforced: true }
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client."
+        data_type: integer
+        constraints: [{ type: not_null }]
+        data_tests: [unique]
+      - name: full_name
+        description: "Nom complet du client."
+        data_type: varchar
+      - name: city
+        description: "Ville normalisée du client."
+        data_type: varchar
+      - name: segment
+        description: "Segment commercial (STANDARD, PREMIUM, VIP)."
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['STANDARD', 'PREMIUM', 'VIP']
+      - name: signup_date
+        description: "Date d'inscription du client."
+        data_type: date
+      - name: anciennete_jours
+        description: "Ancienneté du client en jours."
+        data_type: bigint
+
+  - name: dim_date
+    description: "Dimension calendrier générée de 2024 à 2027. Grain : une ligne par jour."
+    columns:
+      - name: date_day
+        description: "Date calendaire (clé primaire)."
+        data_tests: [unique, not_null]
+
+  - name: mart_ca_journalier
+    description: "Indicateurs quotidiens de chiffre d'affaires par segment client. Grain : une ligne par (order_date, segment)."
+    columns:
+      - name: order_date
+        description: "Date de la commande."
+        data_tests: [not_null]
+      - name: segment
+        description: "Segment client."
+        data_tests: [not_null]
