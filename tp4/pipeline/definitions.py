@@ -5,7 +5,7 @@ import dagster as dg
 from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
 
 HERE = Path(__file__).parent
-DBT = DbtProject(project_dir=(HERE / "../../tp3/shopnova").resolve())
+DBT = DbtProject(project_dir=(HERE / "../../tp3/shopnova").resolve(), profiles_dir=(Path.home() / ".dbt"))
 DBT.prepare_if_dev()  # génère le manifest dbt lors du développement
 SILVER = (HERE / "../../tp3/data/silver/orders.parquet").resolve()
 S3_SECRET = (HERE / "s3_secret.sql").read_text()
