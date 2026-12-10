@@ -8,7 +8,7 @@
 * **`dbt build` complet (6 modèles, 1 seed, 13 tests) :** `20/20 PASS` en `3,90 s` – `4,71 s`
 * **`dbt source freshness` (`silver.orders`) :** `PASS` (`0,08 s`)
 
-*(Insérer ici la capture d'écran du graphe de lineage depuis `dbt docs serve --port 8081`.)*
+![Graphe de lineage dbt](images/Screenshot_3.png)
 
 ---
 

@@ -6,7 +6,7 @@
 * **Planification :** `shopnova_daily` configurée à `0 6 * * *` (`Africa/Casablanca`).
 * **Relances et échec :** En cas d'erreur dans `bronze_orders`, Dagster applique la `RetryPolicy(max_retries=3, delay=10)` puis bloque les assets en aval (`silver/orders`, `shopnova_dbt`). En cas d'échec d'un test dbt sur `fct_orders`, le mart aval `mart_ca_journalier` n'est pas construit (`SKIP`), et **Re-execute from failure** permet de ne relancer que l'étape en échec après correction.
 
-*(Insérer ici les captures : graphe d'assets Dagster, exécution en échec puis réussie.)*
+![Graphe d'assets Dagster](images/Screenshot_4.png)
 
 ---
 

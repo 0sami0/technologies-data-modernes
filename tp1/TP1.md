@@ -10,7 +10,9 @@
 
 **Bonus Polars :** La même requête sur Parquet avec `polars.scan_parquet(...)` s'exécute en **0,218 s** (contre **0,034 s** pour DuckDB).
 
-*(Insérer ici la capture d'écran de la console MinIO `http://localhost:9001` montrant les buckets `bronze`, `silver` et `gold` et les objets ingérés.)*
+![Console MinIO — Buckets](images/Screenshot_1.png)
+
+![Console MinIO — Objets Bronze](images/Screenshot_2.png)
 
 ---
 
