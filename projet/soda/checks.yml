@@ -1,0 +1,17 @@
+checks for fct_tracking:
+  - row_count = 237600
+  - min(x) >= 0
+  - max(x) <= 105
+  - min(y) >= 0
+  - max(y) <= 68
+  - max(speed_kmh) <= 40
+  - duplicate_count(tracking_key) = 0
+
+checks for mart_player_stats:
+  - row_count = 44
+  - min(distance_km) > 0
+  - max(max_speed_kmh) <= 40
+
+checks for mart_team_stats:
+  - row_count = 4
+  - min(total_buts) >= 0

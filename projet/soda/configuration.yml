@@ -1,0 +1,3 @@
+data_source foot:
+  type: duckdb
+  path: dbt_foot/foot.duckdb
